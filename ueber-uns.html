@@ -24,29 +24,40 @@
     /* Fließtext-Abschnitte */
     .about-sec { padding: 72px 0; }
     .about-sec + .about-sec { padding-top: 0; }
-    .about-col { max-width: 720px; margin: 0 auto; }
-    .about-col .section-title { margin-bottom: 22px; }
+    .about-col > * { max-width: 820px; }
+    .about-sec .section-title { margin-bottom: 22px; }
     .about-sec .trip-text a, .about-hero .trip-text a { color: var(--teal-dark); text-decoration: underline; text-decoration-color: var(--teal-light); text-underline-offset: 3px; }
     .about-sec .trip-text a:hover { color: var(--teal); }
     .about-sec.bg-cream { background: var(--cream); padding-top: 72px; }
     .about-sec.bg-cream + .about-sec { padding-top: 72px; }
 
     /* Text + Hochformatfoto */
-    .about-split { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
-    .about-split figure { margin: 0; position: sticky; top: calc(var(--nav-h) + 24px); }
+    .about-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+    .about-split figure { margin: 0; position: sticky; top: calc(var(--nav-h) + 24px); max-width: 480px; }
     .about-split img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
 
     /* Breites Querformatfoto */
-    .about-wide { max-width: 1040px; margin: 0 auto 72px; padding: 0 24px; }
-    .about-wide img { width: 100%; height: 460px; object-fit: cover; object-position: 50% 45%; border-radius: 12px; display: block; }
-    .about-wide figcaption, .about-hero-img figcaption { font-size: .75rem; color: var(--text-light); margin-top: 8px; text-align: right; }
+    .about-wide { margin: 0 0 72px; }
+    .about-wide figure { margin: 0; }
+    .about-wide img { width: 100%; height: 480px; object-fit: cover; object-position: 50% 45%; border-radius: 12px; display: block; }
+    .about-wide figcaption, .about-hero-img figcaption, .about-split figcaption { font-size: .75rem; color: var(--text-light); margin-top: 8px; text-align: right; }
 
     .about-sign { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.4rem; color: var(--teal-dark); margin: 28px 0 0; }
     .about-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
     /* Teaser */
     .about-teaser-label { font-family: 'Montserrat', sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 16px; }
-    .about-teaser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; margin: 0 auto; }
+    .about-teaser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; }
+
+    /* Zeitleiste */
+    .trip-timeline { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .trip-timeline li { position: relative; display: grid; grid-template-columns: 54px 1fr; column-gap: 12px; align-items: baseline; background: #A8BFA3; border-radius: 10px; padding: 14px 16px; transition: background .2s, transform .2s; }
+    .trip-timeline li:hover { background: var(--teal); transform: translateY(-2px); }
+    .trip-timeline li:hover .tl-year, .trip-timeline li:hover a, .trip-timeline li:hover .tl-note { color: #fff; }
+    .tl-year { grid-row: span 2; font-weight: 800; color: var(--teal-dark); font-size: 1.05rem; }
+    .trip-timeline a { font-weight: 700; color: #2C3A35; text-decoration: none; }
+    .trip-timeline a::after { content: ""; position: absolute; inset: 0; }
+    .tl-note { font-size: .75rem; color: var(--teal-dark); opacity: .85; }
 
     @media (max-width: 860px) {
       .about-split { grid-template-columns: 1fr; gap: 28px; }
@@ -60,12 +71,11 @@
       .about-sec { padding: 52px 0; }
       .about-sec + .about-sec { padding-top: 0; }
       .about-sec.bg-cream, .about-sec.bg-cream + .about-sec { padding: 52px 0; }
-      .about-wide { margin-bottom: 52px; padding: 0 16px; }
+      .about-wide { margin-bottom: 52px; }
       .about-wide img { height: 260px; }
       .about-teaser-grid { grid-template-columns: 1fr; }
       .about-sec .trip-text, .about-hero .trip-text { font-size: 1rem; line-height: 1.8; }
     }
-  </style>
   </style>
 </head><body><div id="cursor-dot" aria-hidden="true"></div>
 <div id="cursor-ring" aria-hidden="true"></div>
@@ -144,6 +154,17 @@
   </figure>
 </div></section>
 
+<!-- ══ ZAHLEN ══ -->
+<section id="stats" aria-label="Reise-Statistiken">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num" data-count="15">0</span><span class="stat-label">Reisen</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="24">0</span><span class="stat-label">Länder</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="4">0</span><span class="stat-label">Kontinente</span></div>
+    <div class="stat-item"><span class="stat-num">2011</span><span class="stat-label">Erstes Abenteuer</span></div>
+  </div>
+</section>
+
+
 <!-- ══ ZUSAMMEN UNTERWEGS ══ -->
 <section class="about-sec"><div class="section-inner about-col">
   <h2 class="section-title">Zusammen unterwegs – mit unterschiedlichen Vorstellungen</h2>
@@ -159,7 +180,7 @@
   <h2 class="section-title">Wie alles angefangen hat</h2>
   <p class="trip-text">Unsere gemeinsame Art zu reisen hat sich über die Jahre entwickelt.</p>
   <p class="trip-text">2011 war Katha in <a href="reise-thailand-kambodscha-2011.html">Thailand und Kambodscha</a> unterwegs. Damals war nur der Hin- und Rückflug gebucht, alles andere wurde vor Ort organisiert. Eine Reise ganz ohne festen Plan – und eine Erfahrung, die Lust auf mehr gemacht hat.</p>
-  <p class="trip-text">Robert fand diese Art der Planung für eine gemeinsame Reise allerdings nicht ganz so überzeugend. Als wir 2013 zusammen auf <a href="reise-usa-2013.html">Rundreise</a> gingen, stand deshalb fest: Die Unterkünfte sollten zumindest vorher gebucht sein.</p>
+  <p class="trip-text">Robert fand diese Art der Planung für eine gemeinsame Reise allerdings nicht ganz so überzeugend. Als wir 2013 zusammen auf <a href="reise-usa-2013.html">Kalifornien-Rundreise</a> gingen, stand deshalb fest: Die Unterkünfte sollten zumindest vorher gebucht sein.</p>
   <p class="trip-text">Heute planen wir unsere Reisen meistens ziemlich gründlich. Gerade bei zwei bis drei Wochen Urlaub möchten wir unsere Zeit gut nutzen, schöne Unterkünfte finden und wichtige Ausflüge rechtzeitig organisieren. Trotzdem bleibt unterwegs immer Platz für spontane Entdeckungen.</p>
   <p class="trip-text">Denn auch wenn wir gerne planen: Nicht alles lässt sich vorhersehen. Und manchmal entstehen gerade aus den ungeplanten Momenten die besten Geschichten.</p>
 </div></section>
@@ -174,15 +195,16 @@
     <p class="trip-text">Genauso gerne probieren wir neue Dinge aus. Ob Surfen, Tauchen, Ziplining oder Bungee-Jumping: Wenn sich eine spannende Gelegenheit ergibt, sind wir meistens dabei. Wobei wir auch schon festgestellt haben, dass nicht jede Idee bei beiden gleichermaßen Begeisterung auslöst.</p>
   </div>
   <figure>
-    <img src="Bilder/Ueber uns/ueber-03-strand-yoga.jpg" alt="Katha in Baum-Pose am Strand zwischen Palmen und Meer" loading="lazy">
+    <img src="Bilder/Ueber uns/ueber-03-strand-yoga.jpg" alt="Katha in Baum-Pose am Strand zwischen Palmen und Meer in Costa Rica" loading="lazy">
+    <figcaption>Costa Rica 2022</figcaption>
   </figure>
 </div></section>
 
 <!-- ══ FOTO SPITZKOPPE ══ -->
-<figure class="about-wide">
+<div class="section-inner about-wide"><figure>
   <img src="Bilder/Ueber uns/ueber-02-spitzkoppe-sonnenuntergang.jpg" alt="Robert mit Hut blickt bei Sonnenuntergang auf die Spitzkoppe in Namibia" loading="lazy">
   <figcaption>Sonnenuntergang an der Spitzkoppe, Namibia 2024</figcaption>
-</figure>
+</figure></div>
 
 <!-- ══ BESONDERE REISEN ══ -->
 <section class="about-sec"><div class="section-inner about-col">
@@ -193,16 +215,30 @@
   <p class="trip-text">Was diese Reisen gemeinsam haben? Eigentlich gar nicht so viel. Manchmal ist es die Natur, manchmal sind es die Menschen, manchmal ein einzelnes Erlebnis – und manchmal einfach das Gesamtgefühl eines Landes.</p>
 </div></section>
 
-<!-- ══ NICHT IMMER NACH PLAN ══ -->
-<section class="about-sec bg-cream"><div class="section-inner about-col">
-  <h2 class="section-title">Nicht immer läuft alles nach Plan</h2>
-  <p class="trip-text">Individuell zu reisen bedeutet auch, selbst zu organisieren. Das bringt viele Freiheiten mit sich, aber eben auch die eine oder andere Überraschung.</p>
-  <p class="trip-text">Eine unserer teuersten Lektionen haben wir auf Gili Asahan in <a href="reise-bali-lombok-2025.html">Indonesien</a> gelernt. Wir wollten unsere Rückreise nach Bali wie gewohnt kurzfristig über eine App organisieren. Dumm nur: Von dieser Insel gab es zu diesem Zeitpunkt kaum passende Verbindungen.</p>
-  <p class="trip-text">Wir buchten schließlich einen Anbieter, der uns eine Rückfahrt versprach – allerdings zu einem Hafen, der schon eine Stunde entfernt lag und ein Vielfaches des üblichen Preises kostete. Am Abend vor der Abreise hieß es dann, das Boot sei angeblich kaputt. Wir sollten stattdessen von einem noch weiter entfernten Hafen starten.</p>
-  <p class="trip-text">Dort angekommen stellten wir fest, dass wir die Überfahrt direkt von diesem Hafen für ungefähr ein Fünftel des Preises hätten buchen können. Eine Rückerstattung gab es trotz unserer Versuche nicht.</p>
-  <p class="trip-text">Am Ende hatten wir viel Geld und Zeit verloren. Ärgerlich? Auf jeden Fall. Ein Grund, nicht mehr individuell zu reisen? Ganz sicher nicht.</p>
-  <p class="trip-text">Denn genau darum geht es uns auch: ehrlich über Erfahrungen zu berichten – über die schönen genauso wie über die weniger schönen.</p>
+<!-- ══ ZEITLEISTE ══ -->
+<section class="about-sec bg-cream"><div class="section-inner">
+  <p class="section-tag">Unsere Reisen</p><h2 class="section-title">Von 2011 <em>bis heute</em></h2>
+  <ol class="trip-timeline">
+    <li><span class="tl-year">2011</span><a href="reise-thailand-kambodscha-2011.html">Thailand &amp; Kambodscha</a><span class="tl-note">Katha mit Freunden</span></li>
+    <li><span class="tl-year">2013</span><a href="reise-usa-2013.html">USA Roadtrip</a></li>
+    <li><span class="tl-year">2017</span><a href="reise-newyork-2017.html">New York City</a></li>
+    <li><span class="tl-year">2017</span><a href="reise-bali-2017.html">Bali</a></li>
+    <li><span class="tl-year">2018</span><a href="reise-vietnam-2018.html">Vietnam</a></li>
+    <li><span class="tl-year">2019</span><a href="reise-thailand-2019.html">Thailand Nord &amp; Süd</a></li>
+    <li><span class="tl-year">2019</span><a href="reise-lasvegas-2019.html">Las Vegas</a></li>
+    <li><span class="tl-year">2022</span><a href="reise-costarica-2022.html">Costa Rica</a></li>
+    <li><span class="tl-year">2023</span><a href="reise-srilanka-2023.html">Sri Lanka</a></li>
+    <li><span class="tl-year">2023</span><a href="reise-florida-2023.html">Florida &amp; Bahamas</a></li>
+    <li><span class="tl-year">2024</span><a href="reise-namibia-2024.html">Namibia</a></li>
+    <li><span class="tl-year">2024</span><a href="reise-london-2024.html">London</a></li>
+    <li><span class="tl-year">2025</span><a href="reise-philippinen-2025.html">Philippinen</a></li>
+    <li><span class="tl-year">2025</span><a href="reise-bali-lombok-2025.html">Bali &amp; Lombok</a></li>
+    <li><span class="tl-year">2026</span><a href="reise-thailand-2026.html">Thailand Inselrunde</a></li>
+    <li><span class="tl-year">2026</span><a href="reise-danzig-2026.html">Danzig</a><span class="tl-note">Katha mit Eltern &amp; Oma</span></li>
+    <li><span class="tl-year">2026</span><a href="reise-paris-2026.html">Paris</a></li>
+  </ol>
 </div></section>
+
 
 <!-- ══ WAS DICH ERWARTET ══ -->
 <section class="about-sec"><div class="section-inner about-col">
