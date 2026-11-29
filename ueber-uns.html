@@ -8,68 +8,64 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-  <meta name="description" content="Wer steckt hinter 30 Tage Abenteuer? Katha und Robert – seit 2011 mit Fernweh, Vollzeitjobs und 30 Tagen Urlaub im Jahr unterwegs.">
-  <title>Über uns – 30 Tage Abenteuer</title>
+  <meta name="description" content="Wir sind Katha &amp; Robert und lieben individuelle Reisen, Roadtrips und neue Erlebnisse. Lerne uns kennen und entdecke unsere Reiseberichte, Tipps und Erfahrungen.">
+  <title>Über uns – Katha &amp; Robert | 30 Tage Abenteuer</title>
   <script src="main.js?v=20261124e" defer></script>
   <style>
+    /* Hero */
     .about-hero { padding: 72px 0 64px; background: var(--cream); }
-    .about-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
-    .about-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.1; margin: 8px 0 20px; color: var(--text-dark); }
+    .about-hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+    .about-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.1rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 8px 0 22px; color: var(--text-dark); }
     .about-title em { color: var(--teal); }
-    .about-lead { font-size: 1.2rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 18px; }
+    .about-lead { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: var(--teal-dark); margin-bottom: 18px; line-height: 1.4; }
     .about-hero-img { margin: 0; }
-    .about-hero-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 35% 70%; border-radius: var(--radius-lg); display: block; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
-    .about-hero-img figcaption { font-size: .75rem; color: var(--text-light); margin-top: 8px; text-align: right; }
+    .about-hero-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-lg); display: block; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
 
-    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; }
-    .profile-card { background: var(--off-white); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-columns: 200px 1fr; }
-    .profile-img-placeholder { background: linear-gradient(135deg, var(--teal-light), var(--teal-dark)); color: #fff; font-size: 2.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 260px; text-align: center; padding: 12px; }
-    .profile-img-placeholder span { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
-    .profile-body { padding: 24px 26px; }
-    .profile-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.7rem; margin: 0; color: var(--text-dark); }
-    .profile-role { color: var(--teal); font-weight: 700; font-size: .85rem; margin: 2px 0 16px; }
-    .profile-facts { margin: 0; display: grid; gap: 10px; }
-    .profile-facts dt { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); }
-    .profile-facts dd { margin: 1px 0 0; font-size: .92rem; color: var(--text-mid); }
-    .ph { color: #B08A4E !important; font-style: italic; }
+    /* Fließtext-Abschnitte */
+    .about-sec { padding: 72px 0; }
+    .about-sec + .about-sec { padding-top: 0; }
+    .about-col { max-width: 720px; margin: 0 auto; }
+    .about-col .section-title { margin-bottom: 22px; }
+    .about-sec .trip-text a, .about-hero .trip-text a { color: var(--teal-dark); text-decoration: underline; text-decoration-color: var(--teal-light); text-underline-offset: 3px; }
+    .about-sec .trip-text a:hover { color: var(--teal); }
+    .about-sec.bg-cream { background: var(--cream); padding-top: 72px; }
+    .about-sec.bg-cream + .about-sec { padding-top: 72px; }
 
-    .trip-timeline { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .trip-timeline li { position: relative; display: grid; grid-template-columns: 54px 1fr; column-gap: 12px; align-items: baseline; background: #A8BFA3; border-radius: 10px; padding: 14px 16px; transition: background .2s, transform .2s; }
-    .trip-timeline li:hover { background: var(--teal); transform: translateY(-2px); }
-    .trip-timeline li:hover .tl-year, .trip-timeline li:hover a, .trip-timeline li:hover .tl-note { color: #fff; }
-    .tl-year { grid-row: span 2; font-weight: 800; color: var(--teal-dark); font-size: 1.05rem; }
-    .trip-timeline a { font-weight: 700; color: #2C3A35; text-decoration: none; }
-    .trip-timeline a::after { content: ""; position: absolute; inset: 0; }
-    .tl-note { font-size: .75rem; color: var(--teal-dark); opacity: .85; }
+    /* Text + Hochformatfoto */
+    .about-split { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
+    .about-split figure { margin: 0; position: sticky; top: calc(var(--nav-h) + 24px); }
+    .about-split img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
 
-    .style-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 32px; }
-    .style-card { background: var(--off-white); border-radius: var(--radius); padding: 24px 22px; }
-    .style-icon { font-size: 1.8rem; margin-bottom: 10px; }
-    .style-card h3 { font-size: 1rem; margin: 0 0 8px; color: var(--text-dark); }
-    .style-card p { font-size: .9rem; line-height: 1.65; color: var(--text-mid); margin: 0; }
+    /* Breites Querformatfoto */
+    .about-wide { max-width: 1040px; margin: 0 auto 72px; padding: 0 24px; }
+    .about-wide img { width: 100%; height: 460px; object-fit: cover; object-position: 50% 45%; border-radius: 12px; display: block; }
+    .about-wide figcaption, .about-hero-img figcaption { font-size: .75rem; color: var(--text-light); margin-top: 8px; text-align: right; }
 
-    .fav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-    .fav-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
-    .fav-list li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 12px; padding: 16px 18px; }
-    .fav-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .fav-list p { margin: 4px 0 0; font-size: .9rem; }
-    .mishap-card { background: #fff; border-radius: var(--radius); padding: 28px; }
-    .mishap-card .section-title { margin-bottom: 18px; }
+    .about-sign { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.4rem; color: var(--teal-dark); margin: 28px 0 0; }
+    .about-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-    .about-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    /* Teaser */
+    .about-teaser-label { font-family: 'Montserrat', sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 16px; }
+    .about-teaser-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; margin: 0 auto; }
 
-    @media (max-width: 980px) {
-      .style-grid { grid-template-columns: 1fr 1fr; }
-      .profile-grid, .fav-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .about-split { grid-template-columns: 1fr; gap: 28px; }
+      .about-split figure { position: static; max-width: 420px; }
     }
     @media (max-width: 760px) {
-      .about-hero { padding: 40px 0; }
+      .about-hero { padding: 36px 0 44px; }
       .about-hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .about-hero-img img { aspect-ratio: 4 / 3; object-position: 30% 75%; }
-      .profile-card { grid-template-columns: 1fr; }
-      .profile-img-placeholder { min-height: 180px; }
-      .style-grid { grid-template-columns: 1fr; }
+      .about-hero-img img { aspect-ratio: 4 / 4.4; object-position: 50% 25%; }
+      .about-lead { font-size: 1.2rem; }
+      .about-sec { padding: 52px 0; }
+      .about-sec + .about-sec { padding-top: 0; }
+      .about-sec.bg-cream, .about-sec.bg-cream + .about-sec { padding: 52px 0; }
+      .about-wide { margin-bottom: 52px; padding: 0 16px; }
+      .about-wide img { height: 260px; }
+      .about-teaser-grid { grid-template-columns: 1fr; }
+      .about-sec .trip-text, .about-hero .trip-text { font-size: 1rem; line-height: 1.8; }
     }
+  </style>
   </style>
 </head><body><div id="cursor-dot" aria-hidden="true"></div>
 <div id="cursor-ring" aria-hidden="true"></div>
@@ -130,134 +126,130 @@
     <span></span><span></span><span></span>
   </button>
 </header>
-<!-- ══ INTRO: Wer wir sind ══ -->
+
+<main>
+<!-- ══ INTRO ══ -->
 <section class="about-hero" style="margin-top:var(--nav-h)"><div class="section-inner about-hero-grid">
   <div>
     <p class="section-tag">Über uns</p>
-    <h1 class="about-title">Katha &amp; Robert –<br><em>Fernweh auf Rezept</em></h1>
-    <p class="about-lead">Hinter diesem Blog stecken Katha und Robert. Katha hat das Fernweh. Robert hat Katha.</p>
-    <p class="trip-text">Seit 2003 sind wir ein Paar und haben natürlich einige klassische Hotelurlaube in der Türkei und Co. gemacht – aber 2011 hat mich, Katha, auf einer Reise nach Thailand und Kambodscha das Individualreise-Fieber erwischt und seitdem nicht mehr losgelassen. Seit 2013 zieht es uns gemeinsam in die Welt: Ich plane und träume, Robert lässt sich begeistert mitreißen.</p>
-    <p class="trip-text">Hier teilen wir unsere Routen und Erlebnisse – nicht als Reiseprofis, sondern als zwei Menschen mit Vollzeitjobs, Alltag und 30 Tagen Urlaub im Jahr. Und wir finden: Das reicht für ziemlich fantastische Abenteuer.</p>
+    <h1 class="about-title">Über uns – <em>Katha &amp; Robert</em></h1>
+    <p class="about-lead">Schön, dass du da bist! Wir sind Katha &amp; Robert.</p>
+    <p class="trip-text">Wir reisen gerne. Mal mit dem Mietwagen durch beeindruckende Landschaften, mal mit dem Camper durch Namibia, mal mit dem Roller über eine Insel oder einfach zu Fuß durch eine neue Stadt.</p>
+    <p class="trip-text">Dabei sind wir weder klassische Backpacker noch Luxusreisende. Wir mögen einfache Unterkünfte genauso wie ein schönes Hotel, freuen uns über gutes Essen und sind immer offen für neue Erlebnisse. Wir reisen einfach so, wie es zu uns passt.</p>
+    <p class="trip-text">Auf 30 Tage Abenteuer teilen wir unsere Reiseerfahrungen, geben praktische Tipps und erzählen auch von den Dingen, die nicht ganz so gelaufen sind wie geplant.</p>
   </div>
   <figure class="about-hero-img">
-    <!-- Übergangsfoto, wird noch ersetzt -->
-    <img src="Bilder/Costa Rica 2022/IMG_20220403_091304.jpg" alt="Katha und Robert im Nebelwald von Monteverde, Costa Rica 2022" loading="eager">
-    <figcaption>Monteverde, Costa Rica 2022</figcaption>
+    <img src="Bilder/Ueber uns/ueber-01-namibia-zu-zweit.jpg" alt="Katha und Robert lachend mit Safarihüten und Kamera unterwegs in Namibia" loading="eager">
+    <figcaption>Namibia 2024</figcaption>
   </figure>
 </div></section>
 
-<!-- ══ ZAHLEN ══ -->
-<section id="stats" aria-label="Reise-Statistiken">
-  <div class="stats-inner">
-    <div class="stat-item"><span class="stat-num" data-count="15">0</span><span class="stat-label">Reisen</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="24">0</span><span class="stat-label">Länder</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="4">0</span><span class="stat-label">Kontinente</span></div>
-    <div class="stat-item"><span class="stat-num">2011</span><span class="stat-label">Erstes Abenteuer</span></div>
-  </div>
-</section>
-
-<!-- ══ STECKBRIEFE ══ -->
-<section class="section-pad"><div class="section-inner">
-  <p class="section-tag">Steckbriefe</p><h2 class="section-title">Zwei Reisende, <em>zwei Rollen</em></h2>
-  <div class="profile-grid">
-    <article class="profile-card">
-      <div class="profile-img-placeholder">📷<span>Einzelfoto Katha folgt</span></div>
-      <div class="profile-body">
-        <h3 class="profile-name">Katha</h3>
-        <p class="profile-role">Die Planerin &amp; Träumerin</p>
-        <dl class="profile-facts">
-          <div><dt>Meine Rolle auf Reisen</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Lieblingsreise bisher</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Bestes Essen unterwegs</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Ohne … verreise ich nie</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Mein Reise-Tick</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Nächstes Traumziel</dt><dd class="ph">✏️ Platzhalter</dd></div>
-        </dl>
-      </div>
-    </article>
-    <article class="profile-card">
-      <div class="profile-img-placeholder">📷<span>Einzelfoto Robert folgt</span></div>
-      <div class="profile-body">
-        <h3 class="profile-name">Robert</h3>
-        <p class="profile-role">Der begeisterte Mitreisende</p>
-        <dl class="profile-facts">
-          <div><dt>Meine Rolle auf Reisen</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Lieblingsreise bisher</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Bestes Essen unterwegs</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Ohne … verreise ich nie</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Mein Reise-Tick</dt><dd class="ph">✏️ Platzhalter</dd></div>
-          <div><dt>Nächstes Traumziel</dt><dd class="ph">✏️ Platzhalter</dd></div>
-        </dl>
-      </div>
-    </article>
-  </div>
+<!-- ══ ZUSAMMEN UNTERWEGS ══ -->
+<section class="about-sec"><div class="section-inner about-col">
+  <h2 class="section-title">Zusammen unterwegs – mit unterschiedlichen Vorstellungen</h2>
+  <p class="trip-text">Beim Reisen sind wir uns nicht immer in allem einig. Und das ist auch gut so.</p>
+  <p class="trip-text">Robert war anfangs eher derjenige, der darauf bestanden hat, dass bei einer gemeinsamen Reise zumindest die Unterkünfte für jede Nacht feststehen. Inzwischen haben wir beide unseren Spaß an der Planung gefunden. Wir recherchieren, vergleichen, überlegen uns Routen und sammeln Ideen für unterwegs.</p>
+  <p class="trip-text">Dabei darf es gerne abwechslungsreich sein. Wir möchten möglichst viel sehen und erleben, aber auch Zeit haben, um eine Reise zu genießen. Manchmal steht eine Wanderung auf dem Programm, manchmal ein entspannter Tag am Strand. Und manchmal muss man sich eben einigen, ob der Wecker wirklich schon vor Sonnenaufgang klingeln muss.</p>
+  <p class="trip-text">Wir haben gelernt, dass gemeinsames Reisen nicht bedeutet, immer dasselbe zu wollen. Es geht darum, Kompromisse zu finden, mit denen beide zufrieden sind. Ein Geben und Nehmen statt Hop oder Top.</p>
+  <p class="trip-text">Und genau das macht es für uns aus. Denn zu zweit macht das Reisen einfach noch mehr Spaß.</p>
 </div></section>
 
-<!-- ══ ZEITLEISTE ══ -->
-<section class="section-pad bg-cream"><div class="section-inner">
-  <p class="section-tag">Unsere Reisen</p><h2 class="section-title">Von 2011 <em>bis heute</em></h2>
-  <ol class="trip-timeline">
-    <li><span class="tl-year">2011</span><a href="reise-thailand-kambodscha-2011.html">Thailand &amp; Kambodscha</a><span class="tl-note">Katha mit Freunden</span></li>
-    <li><span class="tl-year">2013</span><a href="reise-usa-2013.html">USA Roadtrip</a></li>
-    <li><span class="tl-year">2017</span><a href="reise-newyork-2017.html">New York City</a></li>
-    <li><span class="tl-year">2017</span><a href="reise-bali-2017.html">Bali</a></li>
-    <li><span class="tl-year">2018</span><a href="reise-vietnam-2018.html">Vietnam</a></li>
-    <li><span class="tl-year">2019</span><a href="reise-thailand-2019.html">Thailand Nord &amp; Süd</a></li>
-    <li><span class="tl-year">2019</span><a href="reise-lasvegas-2019.html">Las Vegas</a></li>
-    <li><span class="tl-year">2022</span><a href="reise-costarica-2022.html">Costa Rica</a></li>
-    <li><span class="tl-year">2023</span><a href="reise-srilanka-2023.html">Sri Lanka</a></li>
-    <li><span class="tl-year">2023</span><a href="reise-florida-2023.html">Florida &amp; Bahamas</a></li>
-    <li><span class="tl-year">2024</span><a href="reise-namibia-2024.html">Namibia</a></li>
-    <li><span class="tl-year">2024</span><a href="reise-london-2024.html">London</a></li>
-    <li><span class="tl-year">2025</span><a href="reise-philippinen-2025.html">Philippinen</a></li>
-    <li><span class="tl-year">2025</span><a href="reise-bali-lombok-2025.html">Bali &amp; Lombok</a></li>
-    <li><span class="tl-year">2026</span><a href="reise-thailand-2026.html">Thailand Inselrunde</a></li>
-    <li><span class="tl-year">2026</span><a href="reise-danzig-2026.html">Danzig</a><span class="tl-note">Katha mit Eltern &amp; Oma</span></li>
-    <li><span class="tl-year">2026</span><a href="reise-paris-2026.html">Paris</a></li>
-  </ol>
+<!-- ══ WIE ALLES ANGEFANGEN HAT ══ -->
+<section class="about-sec"><div class="section-inner about-col">
+  <h2 class="section-title">Wie alles angefangen hat</h2>
+  <p class="trip-text">Unsere gemeinsame Art zu reisen hat sich über die Jahre entwickelt.</p>
+  <p class="trip-text">2011 war Katha in <a href="reise-thailand-kambodscha-2011.html">Thailand und Kambodscha</a> unterwegs. Damals war nur der Hin- und Rückflug gebucht, alles andere wurde vor Ort organisiert. Eine Reise ganz ohne festen Plan – und eine Erfahrung, die Lust auf mehr gemacht hat.</p>
+  <p class="trip-text">Robert fand diese Art der Planung für eine gemeinsame Reise allerdings nicht ganz so überzeugend. Als wir 2013 zusammen auf <a href="reise-usa-2013.html">Rundreise</a> gingen, stand deshalb fest: Die Unterkünfte sollten zumindest vorher gebucht sein.</p>
+  <p class="trip-text">Heute planen wir unsere Reisen meistens ziemlich gründlich. Gerade bei zwei bis drei Wochen Urlaub möchten wir unsere Zeit gut nutzen, schöne Unterkünfte finden und wichtige Ausflüge rechtzeitig organisieren. Trotzdem bleibt unterwegs immer Platz für spontane Entdeckungen.</p>
+  <p class="trip-text">Denn auch wenn wir gerne planen: Nicht alles lässt sich vorhersehen. Und manchmal entstehen gerade aus den ungeplanten Momenten die besten Geschichten.</p>
 </div></section>
 
-<!-- ══ REISESTIL ══ -->
-<section class="section-pad"><div class="section-inner">
-  <p class="section-tag">Unser Reisestil</p><h2 class="section-title">So reisen <em>wir</em></h2>
-  <div class="style-grid">
-    <div class="style-card"><div class="style-icon">🗺</div><h3>Individuell statt Pauschal</h3><p>Wir stellen unsere Routen selbst zusammen, buchen Flüge und Unterkünfte vorab – und lassen uns vor Ort trotzdem gern treiben.</p></div>
-    <div class="style-card"><div class="style-icon">⏳</div><h3>30 Tage im Jahr</h3><p>Vollzeitjobs, Alltag, begrenzter Urlaub: Unsere Reisen müssen in die Urlaubstage passen – genau dafür gibt es diesen Blog.</p></div>
-    <div class="style-card"><div class="style-icon">🍜</div><h3>Essen wie die Einheimischen</h3><p>Garküchen, Märkte, kleine Familienrestaurants – das echte Essen eines Landes ist für uns ein Highlight jeder Reise.</p></div>
-    <div class="style-card"><div class="style-icon">🌿</div><h3>Natur vor Menschenmassen</h3><p>Lieber der ruhige Strand als der berühmte Hotspot – das kostet manchmal mehr Planung, bringt aber die besseren Geschichten.</p></div>
+<!-- ══ WAS UNS WICHTIG IST ══ -->
+<section class="about-sec"><div class="section-inner about-split">
+  <div>
+    <h2 class="section-title">Was uns unterwegs wichtig ist</h2>
+    <p class="trip-text">Wir mögen Abwechslung und lassen uns nicht gerne auf eine bestimmte Art zu reisen festlegen.</p>
+    <p class="trip-text">Wir sind gerne mit dem Auto unterwegs und genießen schöne Strecken und beeindruckende Landschaften. Wir entdecken Städte, besuchen Märkte, probieren regionale Gerichte und machen gerne Kochkurse, wenn sich die Gelegenheit bietet.</p>
+    <p class="trip-text">Wir schlafen gerne sauber und bequem. Das kann ein einfaches Gästehaus, ein Zelt oder ein schönes Hotel sein. Ein gutes Bett und ein eigenes Bad sind durchaus willkommen – wir müssen uns schließlich nicht beweisen, wie unbequem Reisen sein kann.</p>
+    <p class="trip-text">Genauso gerne probieren wir neue Dinge aus. Ob Surfen, Tauchen, Ziplining oder Bungee-Jumping: Wenn sich eine spannende Gelegenheit ergibt, sind wir meistens dabei. Wobei wir auch schon festgestellt haben, dass nicht jede Idee bei beiden gleichermaßen Begeisterung auslöst.</p>
   </div>
-  <div class="placeholder-text" style="margin-top:24px">✏️ Platzhalter: Bitte kurz prüfen, ob diese vier Punkte euren Reisestil treffen – gerne ändern oder ergänzen.</div>
+  <figure>
+    <img src="Bilder/Ueber uns/ueber-03-strand-yoga.jpg" alt="Katha in Baum-Pose am Strand zwischen Palmen und Meer" loading="lazy">
+  </figure>
 </div></section>
 
-<!-- ══ LIEBLINGSREISEN & PANNE ══ -->
-<section class="section-pad bg-off"><div class="section-inner">
-  <div class="fav-grid">
-    <div>
-      <p class="section-tag">Unsere Top 3</p><h2 class="section-title">Die Reisen, die <em>hängen bleiben</em></h2>
-      <ol class="fav-list">
-        <li><span class="fav-num">1</span><div><strong class="ph">✏️ Reise</strong><p class="ph">✏️ Warum diese Reise?</p></div></li>
-        <li><span class="fav-num">2</span><div><strong class="ph">✏️ Reise</strong><p class="ph">✏️ Warum diese Reise?</p></div></li>
-        <li><span class="fav-num">3</span><div><strong class="ph">✏️ Reise</strong><p class="ph">✏️ Warum diese Reise?</p></div></li>
-      </ol>
-    </div>
-    <div class="mishap-card">
-      <p class="section-tag">Ehrlich gesagt</p>
-      <h2 class="section-title">Als mal <em>alles schiefging</em></h2>
-      <div class="placeholder-text">✏️ Platzhalter: Eure beste Pannen-Geschichte – verpasste Fähre, falsches Hotel, Reifenplatten in der Wüste … Ein paar Sätze reichen.</div>
-    </div>
-  </div>
+<!-- ══ FOTO SPITZKOPPE ══ -->
+<figure class="about-wide">
+  <img src="Bilder/Ueber uns/ueber-02-spitzkoppe-sonnenuntergang.jpg" alt="Robert mit Hut blickt bei Sonnenuntergang auf die Spitzkoppe in Namibia" loading="lazy">
+  <figcaption>Sonnenuntergang an der Spitzkoppe, Namibia 2024</figcaption>
+</figure>
+
+<!-- ══ BESONDERE REISEN ══ -->
+<section class="about-sec"><div class="section-inner about-col">
+  <h2 class="section-title">Manche Reisen bleiben besonders im Kopf</h2>
+  <p class="trip-text">Eine einzige Lieblingsreise können wir kaum benennen.</p>
+  <p class="trip-text"><a href="reise-namibia-2024.html">Namibia</a> hat uns mit seinen Landschaften, der Tierwelt und dem Reisen im Bushcamper besonders beeindruckt. <a href="reise-bali-lombok-2025.html">Bali und Lombok</a> verbinden wir mit schönen Landschaften, tollen Begegnungen, gutem Essen und einer wunderbaren Zeit mit Freunden vor Ort.</p>
+  <p class="trip-text">Die <a href="reise-usa-2013.html">USA</a> sind für uns Roadtrip pur: weite Straßen, beeindruckende Landschaften und dieses besondere Gefühl, einfach unterwegs zu sein. Und <a href="reise-thailand-2026.html">Thailand</a> begeistert uns immer wieder mit seinen Inseln, Stränden, Tempeln und seiner Küche.</p>
+  <p class="trip-text">Was diese Reisen gemeinsam haben? Eigentlich gar nicht so viel. Manchmal ist es die Natur, manchmal sind es die Menschen, manchmal ein einzelnes Erlebnis – und manchmal einfach das Gesamtgefühl eines Landes.</p>
 </div></section>
 
-<!-- ══ ÜBER DIESEN BLOG ══ -->
-<section class="section-pad"><div class="section-inner" style="max-width:760px">
-  <p class="section-tag">Über diesen Blog</p><h2 class="section-title">Ehrlich, selbst bezahlt, <em>selbst erlebt</em></h2>
-  <p class="trip-text">30 Tage Abenteuer ist unser persönliches Reisetagebuch – kein kommerzielles Projekt, keine bezahlten Empfehlungen. Alles, was wir hier schreiben, haben wir selbst erlebt und selbst bezahlt.</p>
-  <p class="trip-text">Wir schreiben ehrlich über Höhenflüge und über Momente, in denen alles schiefging. Denn echtes Reisen ist nicht immer perfekt – und genau das macht es so unvergesslich.</p>
+<!-- ══ NICHT IMMER NACH PLAN ══ -->
+<section class="about-sec bg-cream"><div class="section-inner about-col">
+  <h2 class="section-title">Nicht immer läuft alles nach Plan</h2>
+  <p class="trip-text">Individuell zu reisen bedeutet auch, selbst zu organisieren. Das bringt viele Freiheiten mit sich, aber eben auch die eine oder andere Überraschung.</p>
+  <p class="trip-text">Eine unserer teuersten Lektionen haben wir auf Gili Asahan in <a href="reise-bali-lombok-2025.html">Indonesien</a> gelernt. Wir wollten unsere Rückreise nach Bali wie gewohnt kurzfristig über eine App organisieren. Dumm nur: Von dieser Insel gab es zu diesem Zeitpunkt kaum passende Verbindungen.</p>
+  <p class="trip-text">Wir buchten schließlich einen Anbieter, der uns eine Rückfahrt versprach – allerdings zu einem Hafen, der schon eine Stunde entfernt lag und ein Vielfaches des üblichen Preises kostete. Am Abend vor der Abreise hieß es dann, das Boot sei angeblich kaputt. Wir sollten stattdessen von einem noch weiter entfernten Hafen starten.</p>
+  <p class="trip-text">Dort angekommen stellten wir fest, dass wir die Überfahrt direkt von diesem Hafen für ungefähr ein Fünftel des Preises hätten buchen können. Eine Rückerstattung gab es trotz unserer Versuche nicht.</p>
+  <p class="trip-text">Am Ende hatten wir viel Geld und Zeit verloren. Ärgerlich? Auf jeden Fall. Ein Grund, nicht mehr individuell zu reisen? Ganz sicher nicht.</p>
+  <p class="trip-text">Denn genau darum geht es uns auch: ehrlich über Erfahrungen zu berichten – über die schönen genauso wie über die weniger schönen.</p>
+</div></section>
+
+<!-- ══ WAS DICH ERWARTET ══ -->
+<section class="about-sec"><div class="section-inner about-col">
+  <h2 class="section-title">Was dich auf 30 Tage Abenteuer erwartet</h2>
+  <p class="trip-text">Wir möchten mit unserem Blog Menschen inspirieren, die gerne individuell reisen möchten oder schon lange so unterwegs sind.</p>
+  <p class="trip-text">Vielleicht hast du bisher eher Pauschalreisen gebucht und möchtest jetzt einmal selbst eine Rundreise planen. Vielleicht sind die Kinder inzwischen aus dem Haus und es ist Zeit für neue Reiseabenteuer. Oder du suchst einfach Ideen, konkrete Routen und ehrliche Empfehlungen für deine nächste Reise.</p>
+  <p class="trip-text">Bei uns findest du Reiseberichte, praktische Informationen, Tipps zu Unterkünften, Ausflügen und Sehenswürdigkeiten sowie unsere persönlichen Einschätzungen. Wir erzählen, was sich gelohnt hat, was wir beim nächsten Mal anders machen würden und welche Erfahrungen wir gerne vorher gewusst hätten.</p>
+  <p class="trip-text">Denn individuelles Reisen ist kein Hexenwerk. Man muss kein Hardcore-Backpacker sein, nicht auf Komfort verzichten und auch nicht alles perfekt planen können.</p>
+  <p class="trip-text">Man muss es einfach ausprobieren.</p>
+  <p class="trip-text">Schau dich um, lass dich inspirieren und vielleicht ist ja auch ein Abenteuer für dich dabei.</p>
+  <p class="about-sign">Katha &amp; Robert</p>
   <div class="about-cta">
-    <a href="index.html#destinations" class="btn-outline-dark">Alle Reisen ansehen</a>
-    <a href="https://www.instagram.com/30tageabenteuer" target="_blank" rel="noopener" class="btn-outline-dark">Instagram @30TageAbenteuer</a>
+    <a href="index.html#destinations" class="btn-outline btn-outline-dark">Alle Reisen ansehen</a>
+    <a href="https://www.instagram.com/30tageabenteuer" target="_blank" rel="noopener" class="btn-outline btn-outline-dark">Instagram @30TageAbenteuer</a>
   </div>
 </div></section>
+
+<!-- ══ AKTUELLE REISEBERICHTE ══ -->
+<section class="about-sec bg-cream"><div class="section-inner">
+  <div class="about-teaser-grid">
+    <p class="about-teaser-label" style="grid-column:1/-1">Zuletzt unterwegs</p>
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="Paris/compressed/par-d3-eiffelturm-funkeln.jpg" alt="Der funkelnde Eiffelturm bei Nacht, von der Seine aus gesehen" class="dest-img" loading="lazy">
+      </div>
+      <div class="dest-info">
+        <div class="dest-region">Europa · Frankreich</div>
+        <div class="dest-name">Paris</div>
+        <div class="dest-year">September 2026 · Städtetrip</div>
+      </div>
+      <a href="reise-paris-2026.html" class="dest-link">Zum Bericht <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="Bilder/Indexseite_ThailandInseltour.jpg" alt="Thailand Inselrunde 2026 – Koh Lipe, Khao Sok, Bangkok" class="dest-img" loading="lazy">
+      </div>
+      <div class="dest-info">
+        <div class="dest-region">Südostasien</div>
+        <div class="dest-name">Thailand Inselrunde</div>
+        <div class="dest-year">Januar 2026 · 19 Nächte</div>
+      </div>
+      <a href="reise-thailand-2026.html" class="dest-link">Zum Bericht <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    </div>
+  </div>
+</div></section>
+</main>
+
 <footer id="footer">
   <div class="footer-inner">
     <div class="footer-top">
