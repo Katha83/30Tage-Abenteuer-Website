@@ -95,6 +95,8 @@
     }
     .stop-coming strong { display: block; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text-mid); }
     .stop-coming span { font-size: 0.875rem; color: var(--text-muted); }
+    /* Noch leere Stellen: ausgeblendet, bis der Inhalt da ist. Klasse "noch-leer" entfernen = wieder sichtbar (bei Unterkünften data-href wieder zu href machen) */
+    .noch-leer { display: none !important; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -185,22 +187,22 @@
     <div class="info-card"><div class="info-card-label">Reiseart</div><div class="info-card-value">Mietwagen + Kreuzfahrt</div></div>
     <div class="info-card"><div class="info-card-label">Highlight</div><div class="info-card-value">Bahamas-Kreuzfahrt</div></div>
   </div>
-  <div style="max-width:720px;margin-top:40px"><div class="placeholder-text">✏️ Platzhalter: Wie war der Overseas Highway von Miami nach Key West? Empfehlt ihr die Kreuzfahrt zu den Bahamas?</div><p class="trip-text">Florida im Winter ist ein Traum. Die Fahrt auf dem Overseas Highway über 42 Brücken bis nach Key West, die Airboat-Tour durch die Everglades und der Sonnenuntergang am Ritz Carlton in Naples – und dann noch drei Nächte auf einem Kreuzfahrtschiff zu den Bahamas.</p><div class="placeholder-text">✏️ Platzhalter: Eure Tipps zum Mietwagen in Florida, beste Spots in den Keys und Erfahrungen mit der Kreuzfahrt.</div></div>
+  <div style="max-width:720px;margin-top:40px"><div class="placeholder-text noch-leer">✏️ Platzhalter: Wie war der Overseas Highway von Miami nach Key West? Empfehlt ihr die Kreuzfahrt zu den Bahamas?</div><p class="trip-text">Florida im Winter ist ein Traum. Die Fahrt auf dem Overseas Highway über 42 Brücken bis nach Key West, die Airboat-Tour durch die Everglades und der Sonnenuntergang am Ritz Carlton in Naples – und dann noch drei Nächte auf einem Kreuzfahrtschiff zu den Bahamas.</p><div class="placeholder-text noch-leer">✏️ Platzhalter: Eure Tipps zum Mietwagen in Florida, beste Spots in den Keys und Erfahrungen mit der Kreuzfahrt.</div></div>
 </div></section>
 <section class="section-pad"><div class="section-inner">
   <p class="section-tag">Stationen</p><h2 class="section-title">7 Stationen · <em>14 Nächte</em></h2>
   <div class="station-grid" style="margin-top:32px">
-    <div class="station-card"><div class="station-card-img-placeholder">🏙</div><div class="station-order">Start</div><div class="station-name">Miami</div><div class="station-hotel">🏨 Henrosa South Beach</div><div class="station-date">27.–29. Nov · 2 Nächte</div><div class="station-activities">South Beach, Art Déco District, Ocean Drive</div><a href="#stop-miami" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🚗</div><div class="station-order">Stop 01</div><div class="station-name">Key West</div><div class="station-hotel">🏨 Wicker Guesthouse</div><div class="station-date">29. Nov – 1. Dez · 2 Nächte</div><div class="station-activities">Overseas Highway, Duval Street, Sunset Celebration</div><a href="#stop-key-west" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🤿</div><div class="station-order">Stop 02</div><div class="station-name">Key Largo</div><div class="station-hotel">🏨 Bayside Inn Key Largo</div><div class="station-date">1. Dez · 1 Nacht</div><div class="station-activities">John Pennekamp Coral Reef State Park</div><a href="#stop-key-largo" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🌿</div><div class="station-order">Stop 03</div><div class="station-name">Naples</div><div class="station-hotel">🏨 Naples Park Central Hotel</div><div class="station-date">2.–4. Dez · 2 Nächte</div><div class="station-activities">Everglades Airboat, Loop Road, Ritz Carlton Sunset</div><a href="#stop-naples" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🏖</div><div class="station-order">Stop 04</div><div class="station-name">Anna Maria Island</div><div class="station-hotel">🏖 Silver Surf Beach Resort</div><div class="station-date">4.–6. Dez · 2 Nächte</div><div class="station-activities">Siesta Key Beach, Sarasota</div><a href="#stop-anna-maria-island" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🏙</div><div class="station-order">Stop 05</div><div class="station-name">Fort Lauderdale</div><div class="station-hotel">🏨 Snooze</div><div class="station-date">6.–8. Dez · 2 Nächte</div><div class="station-activities">Mietwagen-Rückgabe Flughafen</div><a href="#stop-fort-lauderdale" class="station-link">Zum Bericht</a></div>
-    <div class="station-card"><div class="station-card-img-placeholder">🚢</div><div class="station-order">Finale</div><div class="station-name">Kreuzfahrt Bahamas</div><div class="station-hotel">🚢 Kreuzfahrtschiff</div><div class="station-date">8.–11. Dez · 3 Nächte</div><div class="station-activities">Karibische See, Bahamas, Pooldecks und Sunsets</div><a href="#stop-kreuzfahrt-bahamas" class="station-link">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🏙</div><div class="station-order">Start</div><div class="station-name">Miami</div><div class="station-hotel">🏨 Henrosa South Beach</div><div class="station-date">27.–29. Nov · 2 Nächte</div><div class="station-activities">South Beach, Art Déco District, Ocean Drive</div><a href="#stop-miami" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🚗</div><div class="station-order">Stop 01</div><div class="station-name">Key West</div><div class="station-hotel">🏨 Wicker Guesthouse</div><div class="station-date">29. Nov – 1. Dez · 2 Nächte</div><div class="station-activities">Overseas Highway, Duval Street, Sunset Celebration</div><a href="#stop-key-west" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🤿</div><div class="station-order">Stop 02</div><div class="station-name">Key Largo</div><div class="station-hotel">🏨 Bayside Inn Key Largo</div><div class="station-date">1. Dez · 1 Nacht</div><div class="station-activities">John Pennekamp Coral Reef State Park</div><a href="#stop-key-largo" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🌿</div><div class="station-order">Stop 03</div><div class="station-name">Naples</div><div class="station-hotel">🏨 Naples Park Central Hotel</div><div class="station-date">2.–4. Dez · 2 Nächte</div><div class="station-activities">Everglades Airboat, Loop Road, Ritz Carlton Sunset</div><a href="#stop-naples" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🏖</div><div class="station-order">Stop 04</div><div class="station-name">Anna Maria Island</div><div class="station-hotel">🏖 Silver Surf Beach Resort</div><div class="station-date">4.–6. Dez · 2 Nächte</div><div class="station-activities">Siesta Key Beach, Sarasota</div><a href="#stop-anna-maria-island" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🏙</div><div class="station-order">Stop 05</div><div class="station-name">Fort Lauderdale</div><div class="station-hotel">🏨 Snooze</div><div class="station-date">6.–8. Dez · 2 Nächte</div><div class="station-activities">Mietwagen-Rückgabe Flughafen</div><a href="#stop-fort-lauderdale" class="station-link noch-leer">Zum Bericht</a></div>
+    <div class="station-card"><div class="station-card-img-placeholder">🚢</div><div class="station-order">Finale</div><div class="station-name">Kreuzfahrt Bahamas</div><div class="station-hotel">🚢 Kreuzfahrtschiff</div><div class="station-date">8.–11. Dez · 3 Nächte</div><div class="station-activities">Karibische See, Bahamas, Pooldecks und Sunsets</div><a href="#stop-kreuzfahrt-bahamas" class="station-link noch-leer">Zum Bericht</a></div>
   </div>
 </div></section>
 
-<section class="stop-section section-pad bg-cream" id="stop-miami">
+<section class="stop-section section-pad bg-cream noch-leer" id="stop-miami">
   <div class="section-inner" style="margin-bottom:40px">
     <h2 class="section-title">Reise im <em>Detail</em></h2>
   </div>
@@ -217,7 +219,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad" id="stop-key-west">
+<section class="stop-section section-pad noch-leer" id="stop-key-west">
   <div class="section-inner">
     <span class="stop-badge">Stop 01</span>
     <h3 class="stop-title-main">Key West</h3>
@@ -231,7 +233,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad bg-cream" id="stop-key-largo">
+<section class="stop-section section-pad bg-cream noch-leer" id="stop-key-largo">
   <div class="section-inner">
     <span class="stop-badge">Stop 02</span>
     <h3 class="stop-title-main">Key Largo</h3>
@@ -245,7 +247,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad" id="stop-naples">
+<section class="stop-section section-pad noch-leer" id="stop-naples">
   <div class="section-inner">
     <span class="stop-badge">Stop 03</span>
     <h3 class="stop-title-main">Naples</h3>
@@ -259,7 +261,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad bg-cream" id="stop-anna-maria-island">
+<section class="stop-section section-pad bg-cream noch-leer" id="stop-anna-maria-island">
   <div class="section-inner">
     <span class="stop-badge">Stop 04</span>
     <h3 class="stop-title-main">Anna Maria Island</h3>
@@ -273,7 +275,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad" id="stop-fort-lauderdale">
+<section class="stop-section section-pad noch-leer" id="stop-fort-lauderdale">
   <div class="section-inner">
     <span class="stop-badge">Stop 05</span>
     <h3 class="stop-title-main">Fort Lauderdale</h3>
@@ -287,7 +289,7 @@
   </div>
 </section>
 
-<section class="stop-section section-pad bg-cream" id="stop-kreuzfahrt-bahamas">
+<section class="stop-section section-pad bg-cream noch-leer" id="stop-kreuzfahrt-bahamas">
   <div class="section-inner">
     <span class="stop-badge">Finale</span>
     <h3 class="stop-title-main">Kreuzfahrt Bahamas</h3>
