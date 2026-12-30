@@ -1330,3 +1330,30 @@ figcaption.cap { font-size: 0.72rem; color: #999; margin-top: 5px; line-height: 
 @media (max-width: 640px) {
   .stay-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Stationen im neuen Aufbau (Vorlage: Koh Lanta, Thailand 2026) ── */
+h4.thema {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 500; line-height: 1.25; color: var(--text-dark); margin: 64px 0 20px;
+}
+h4.thema em { font-style: italic; color: var(--teal); }
+.orte-karte + .sight-legend { background: rgba(168,191,163,.38); }
+.noch-mehr-split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; margin: 28px 0; }
+.noch-mehr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.mehr-karte {
+  min-width: 0; box-sizing: border-box; hyphens: auto;
+  aspect-ratio: 1 / .72; padding: 22px; border-radius: 14px; background: rgba(168,191,163,.38);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.mehr-karte h5 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; color: var(--text-dark); margin: 0 0 8px; }
+.mehr-karte p { font-size: .9rem; line-height: 1.6; color: var(--text-mid); margin: 0; }
+.mehr-karte a { color: var(--teal-dark); text-decoration: underline; }
+@media (max-width: 760px) {
+  .noch-mehr-split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .noch-mehr { gap: 10px; }
+  .mehr-karte { aspect-ratio: 1; padding: 14px; }
+  .mehr-karte p { font-size: .82rem; line-height: 1.5; }
+}
+
+/* Ohne Icons: Unterkünfte-Zeilen brauchen keine Icon-Spalte mehr */
+.stay-item { grid-template-columns: 1fr auto; }

@@ -426,6 +426,76 @@
     }
   }
 
+  /* ── 14b. ORTE-KARTE JE STATION ───────────────────────
+     <div class="map-wrap map-sights orte-karte" data-orte='[{gruppe,lat,lng,name,art}, …]'></div>
+     direkt gefolgt von <ol class="sight-legend"></ol> (wird automatisch gefüllt).
+     Orte mit gleicher "gruppe" liegen nah beieinander und werden erst beim Reinzoomen einzeln gezeigt. */
+  function initOrteKarten() {
+    if (typeof L === 'undefined') return;
+    document.querySelectorAll('.orte-karte').forEach(el => {
+      const orte = JSON.parse(el.dataset.orte);
+      const alle = orte.map(o => [o.lat, o.lng]);
+      const karte = L.map(el, { scrollWheelZoom: false, zoomSnap: .25 });
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles © <a href="https://www.esri.com">Esri</a>', maxZoom: 18
+      }).addTo(karte);
+
+      const punkt = (text, breit) => L.divIcon({
+        className: '', iconSize: [breit, 28], iconAnchor: [breit / 2, 14],
+        html: `<div style="width:${breit}px;height:28px;background:#4F8070;border:3px solid #fff;border-radius:14px;
+               box-shadow:0 2px 10px rgba(79,128,112,.5);display:flex;align-items:center;justify-content:center;
+               color:#fff;font-size:11px;font-weight:700;cursor:pointer">${text}</div>`
+      });
+      const hinweis = { direction: 'top', offset: [0, -10], opacity: 1, className: 'map-tooltip' };
+      const zeile = i => `<strong style="color:#3D6E60;font-size:.9rem">${i + 1}. ${orte[i].name}</strong>`;
+
+      const einzeln = L.layerGroup(), gruppen = L.layerGroup();
+      const marker = orte.map((o, i) => L.marker(alle[i], { icon: punkt(i + 1, 28), riseOnHover: true })
+        .bindTooltip(`${zeile(i)}<br><span style="font-size:.78rem;color:#666">${o.art}</span>`, hinweis).addTo(einzeln));
+      [...new Set(orte.map(o => o.gruppe))].forEach(g => {
+        const nr = orte.map((o, i) => i).filter(i => orte[i].gruppe === g);
+        const grenzen = L.latLngBounds(nr.map(i => alle[i]));
+        const mehrere = nr.length > 1;
+        L.marker(grenzen.getCenter(), { icon: punkt(mehrere ? `${nr[0] + 1}–${nr[nr.length - 1] + 1}` : nr[0] + 1, mehrere ? 44 : 28) })
+          .bindTooltip(nr.map(zeile).join('<br>'), hinweis)
+          .on('click', () => karte.flyToBounds(grenzen, { padding: [70, 70], maxZoom: 16, duration: .8 }))
+          .addTo(gruppen);
+      });
+      const wechsel = () => {
+        const nah = karte.getZoom() >= 14;
+        karte.addLayer(nah ? einzeln : gruppen);
+        karte.removeLayer(nah ? gruppen : einzeln);
+      };
+      karte.on('zoomend', wechsel);
+      karte.fitBounds(alle, { padding: [36, 36] });
+      wechsel();
+
+      const Knopf = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd() {
+          const w = L.DomUtil.create('div', 'leaflet-bar map-view-toggle');
+          w.innerHTML = '<button type="button">Alles zeigen</button>';
+          L.DomEvent.disableClickPropagation(w);
+          w.firstChild.addEventListener('click', () => karte.flyToBounds(alle, { padding: [36, 36], duration: .8 }));
+          return w;
+        }
+      });
+      karte.addControl(new Knopf());
+
+      const legende = el.nextElementSibling;
+      if (!legende || !legende.classList.contains('sight-legend')) return;
+      legende.innerHTML = orte.map((o, i) =>
+        `<li><button type="button" class="sight-item" data-i="${i}"><span class="map-legend-num">${i + 1}</span>` +
+        `<span class="sight-text"><span class="sight-name">${o.name}</span><span class="sight-day">${o.art}</span></span></button></li>`).join('');
+      legende.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const i = +b.dataset.i;
+        karte.once('moveend', () => { if (karte.hasLayer(marker[i])) marker[i].openTooltip(); });
+        karte.flyTo(alle[i], 16, { duration: .8 });
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+    });
+  }
+
   /* ── 15. SECTION TITLE REVEAL ────────────────────────── */
   function initTitleReveal() {
     if (reduced) return;
@@ -524,6 +594,7 @@
     initAnchors();
     initMagnetic();
     initTripMap();
+    initOrteKarten();
     initTitleReveal();
     initLightbox();
     initBackToTop();
